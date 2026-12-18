@@ -1,102 +1,90 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BrinquedoCria — CRIAndo CRIAnças CRIAtivas</title>
+  <title>BrinquedoCria | 1º Espaço de Desenvolvimento Infantil em São Gonçalo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Ícones Lucide (substituem os emojis por ícones reais e modernos) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     :root {
       --pink: #EC407A;
-      --pink-light: #FCE4EC;
-      --blue: #29B6F6;
-      --blue-light: #E1F5FE;
-      --yellow: #FFD54F;
-      --yellow-light: #FFF8E1;
-      --purple: #AB47BC;
-      --purple-light: #F3E5F5;
-      --dark: #263238;
-      --muted: #546E7A;
+      --pink-soft: #FDF2F6;
+      --blue: #00A8E8;
+      --blue-soft: #EEF9FE;
+      --yellow: #FFC400;
+      --yellow-soft: #FFFBEB;
+      --purple: #9C27B0;
+      --purple-soft: #F9F0FB;
+      --dark: #1E293B;
+      --slate: #475569;
+      --light: #F8FAFC;
+      --border: #E2E8F0;
       --white: #FFFFFF;
-      --bg: #FFFDF9;
-      --radius: 20px;
-      --shadow: 0 10px 30px rgba(38, 50, 56, 0.08);
+      --radius: 16px;
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.08);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Nunito', sans-serif;
-      background-color: var(--bg);
+      font-family: 'Plus Jakarta Sans', sans-serif;
       color: var(--dark);
+      background: var(--white);
       line-height: 1.6;
       overflow-x: hidden;
     }
 
-    h1, h2, h3, .brand-font {
-      font-family: 'Fredoka', sans-serif;
+    h1, h2, h3, .font-brand { font-family: 'Fredoka', sans-serif; }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
     }
 
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    /* NAV */
+    /* HEADER / NAVBAR */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 3px solid var(--yellow);
-      padding: 0.75rem 1.5rem;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
-
-    .nav-container {
-      max-width: 1120px;
-      margin: 0 auto;
+    .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
+      height: 76px;
+      gap: 1.5rem;
     }
-
-    .nav-logo {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.45rem;
-      font-weight: 700;
+    .logo-wrap {
       display: flex;
       align-items: center;
-      gap: 0.25rem;
+      gap: 0.65rem;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
     }
-
-    .nav-logo .b { color: var(--pink); }
-    .nav-logo .c { color: var(--blue); }
-
+    .logo-wrap .b { color: var(--pink); }
+    .logo-wrap .c { color: var(--blue); }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 1.25rem;
-      font-weight: 700;
+      gap: 2rem;
       font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--slate);
     }
-
-    .nav-links a:hover {
-      color: var(--pink);
-    }
+    .nav-links a:hover { color: var(--pink); }
 
     .btn {
       display: inline-flex;
@@ -104,558 +92,552 @@
       justify-content: center;
       gap: 0.5rem;
       padding: 0.75rem 1.4rem;
-      border-radius: 999px;
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 600;
-      font-size: 1rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
       border: none;
       cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      transition: all 0.2s ease;
     }
+    .btn i, .btn svg { width: 18px; height: 18px; }
+    .btn-primary { background: var(--pink); color: var(--white); box-shadow: 0 6px 18px rgba(236, 64, 122, 0.25); }
+    .btn-primary:hover { background: #d81b60; transform: translateY(-2px); }
+    .btn-secondary { background: var(--white); color: var(--dark); border: 1.5px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--blue); color: var(--blue); }
+    .btn-dark { background: var(--dark); color: var(--white); }
+    .btn-dark:hover { background: #0f172a; transform: translateY(-2px); }
 
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-    }
-
-    .btn-pink {
-      background: var(--pink);
-      color: var(--white);
-    }
-
-    .btn-blue {
-      background: var(--blue);
-      color: var(--white);
-    }
-
-    .btn-purple {
-      background: var(--purple);
-      color: var(--white);
-    }
-
-    .btn-outline {
-      background: var(--white);
-      color: var(--dark);
-      border: 2px solid var(--dark);
-    }
-
-    /* HERO BANNER */
+    /* HERO SPLIT (BANNER + FOTO) */
     .hero {
-      position: relative;
-      background: linear-gradient(135deg, var(--pink-light) 0%, #FFFFFF 45%, var(--blue-light) 100%);
-      padding: 4rem 1.5rem 4.5rem;
-      text-align: center;
-      overflow: hidden;
-      border-bottom: 4px dashed var(--blue);
+      background: linear-gradient(135deg, var(--pink-soft) 0%, #FFFFFF 50%, var(--blue-soft) 100%);
+      padding: 4.5rem 0 5rem;
+      border-bottom: 1px solid var(--border);
     }
-
-    .confetti {
-      position: absolute;
-      border-radius: 4px;
-      opacity: 0.75;
-      pointer-events: none;
-      animation: float 6s ease-in-out infinite;
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-12px) rotate(12deg); }
-    }
-
-    .hero-inner {
-      max-width: 820px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 2;
-    }
-
-    .logo-badge {
-      display: inline-flex;
-      flex-direction: column;
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3.5rem;
       align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
       background: var(--white);
-      padding: 1.5rem 2.5rem;
-      border-radius: 36px;
-      border: 5px solid var(--dark);
-      box-shadow: 0 12px 0 rgba(38, 50, 56, 0.12);
-      margin-bottom: 1.75rem;
-    }
-
-    .toy-box-svg {
-      width: 96px;
-      height: 82px;
-      margin-bottom: 0.25rem;
-    }
-
-    .logo-title {
-      font-family: 'Fredoka', sans-serif;
-      font-size: clamp(2.4rem, 7vw, 4rem);
-      font-weight: 700;
-      line-height: 1;
-      letter-spacing: -0.02em;
-    }
-
-    .logo-title .word-brinquedo {
-      color: var(--white);
-      -webkit-text-stroke: 3px var(--dark);
-      paint-order: stroke fill;
-      text-shadow: 3px 3px 0 var(--pink);
-    }
-
-    .logo-title .word-cria {
-      color: var(--blue);
-      -webkit-text-stroke: 3px var(--dark);
-      paint-order: stroke fill;
-      text-shadow: 3px 3px 0 var(--yellow);
-    }
-
-    .hero-tagline {
-      display: inline-block;
-      background: var(--yellow);
-      color: var(--dark);
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 700;
-      font-size: 1.15rem;
-      padding: 0.45rem 1.25rem;
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.95rem;
       border-radius: 999px;
-      border: 2px solid var(--dark);
-      margin-bottom: 1rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--purple);
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-sm);
     }
-
+    .hero-badge i { width: 16px; height: 16px; color: var(--yellow); }
+    .hero h1 {
+      font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+      line-height: 1.12;
+      color: var(--dark);
+      margin-bottom: 1.1rem;
+    }
+    .hero h1 .pink { color: var(--pink); }
+    .hero h1 .blue { color: var(--blue); }
     .hero p {
-      font-size: 1.15rem;
-      color: var(--muted);
-      max-width: 620px;
-      margin: 0 auto 2rem;
-      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--slate);
+      margin-bottom: 2rem;
+      max-width: 540px;
     }
-
     .hero-actions {
       display: flex;
       gap: 0.9rem;
-      justify-content: center;
       flex-wrap: wrap;
+      margin-bottom: 2.25rem;
+    }
+    .hero-meta {
+      display: flex;
+      gap: 1.75rem;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--slate);
+    }
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .hero-meta i { width: 17px; height: 17px; color: var(--blue); }
+
+    .hero-visual {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      border: 6px solid var(--white);
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(135deg, #fce4ec, #e1f5fe);
+    }
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
-    /* SECTIONS */
-    section {
-      padding: 4rem 1.5rem;
+    /* INFO STRIP */
+    .features-strip {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 2rem 0;
     }
-
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 640px;
-      margin: 0 auto 2.5rem;
-    }
-
-    .section-badge {
-      display: inline-block;
-      font-size: 0.85rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 0.3rem 0.9rem;
-      border-radius: 999px;
-      margin-bottom: 0.6rem;
-    }
-
-    .section-header h2 {
-      font-size: clamp(1.9rem, 4vw, 2.5rem);
-      color: var(--dark);
-      margin-bottom: 0.5rem;
-    }
-
-    .section-header p {
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
-
-    /* ACTIVITIES */
-    .activities-grid {
+    .features-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(4, 1fr);
       gap: 1.5rem;
     }
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+    }
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .icon-box.pink { background: var(--pink-soft); color: var(--pink); }
+    .icon-box.blue { background: var(--blue-soft); color: var(--blue); }
+    .icon-box.yellow { background: var(--yellow-soft); color: #b78100; }
+    .icon-box.purple { background: var(--purple-soft); color: var(--purple); }
+    .feature-item h4 { font-size: 0.98rem; margin-bottom: 0.15rem; }
+    .feature-item p { font-size: 0.85rem; color: var(--slate); }
 
+    /* SECTIONS */
+    section { padding: 5rem 0; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      margin-bottom: 2.75rem;
+      flex-wrap: wrap;
+    }
+    .section-head h2 {
+      font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+      line-height: 1.2;
+      margin-top: 0.4rem;
+    }
+    .eyebrow {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--pink);
+    }
+    .section-sub {
+      color: var(--slate);
+      max-width: 460px;
+      font-size: 1rem;
+    }
+
+    /* ATIVIDADES COM FOTOS */
+    .activities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
     .activity-card {
       background: var(--white);
       border-radius: var(--radius);
-      padding: 1.75rem;
-      border: 3px solid transparent;
-      box-shadow: var(--shadow);
-      transition: transform 0.2s ease;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
     }
-
     .activity-card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
     }
-
-    .activity-card.pink { border-color: var(--pink); background: linear-gradient(180deg, var(--pink-light) 0%, #fff 45%); }
-    .activity-card.blue { border-color: var(--blue); background: linear-gradient(180deg, var(--blue-light) 0%, #fff 45%); }
-    .activity-card.yellow { border-color: var(--yellow); background: linear-gradient(180deg, var(--yellow-light) 0%, #fff 45%); }
-    .activity-card.purple { border-color: var(--purple); background: linear-gradient(180deg, var(--purple-light) 0%, #fff 45%); }
-
-    .activity-icon {
-      font-size: 2.3rem;
-      margin-bottom: 0.75rem;
-      display: inline-block;
+    .card-img-wrap {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      position: relative;
+      background: var(--light);
     }
-
-    .activity-card h3 {
-      font-size: 1.35rem;
-      margin-bottom: 0.45rem;
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
     }
-
-    .activity-card p {
-      color: var(--muted);
-      font-size: 0.96rem;
+    .activity-card:hover .card-img-wrap img { transform: scale(1.05); }
+    .card-body { padding: 1.4rem; flex-grow: 1; display: flex; flex-direction: column; }
+    .card-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 0.5rem;
     }
+    .card-tag i { width: 14px; height: 14px; }
+    .card-body h3 { font-size: 1.25rem; margin-bottom: 0.4rem; }
+    .card-body p { color: var(--slate); font-size: 0.92rem; }
 
-    /* BLOG / MURAL DO DIA */
-    .mural-section {
-      background: linear-gradient(180deg, var(--purple-light) 0%, var(--bg) 100%);
+    /* GALERIA */
+    .gallery-section { background: var(--light); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
     }
+    .gallery-item {
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      box-shadow: var(--shadow-sm);
+      background: var(--white);
+      position: relative;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.06); }
 
+    /* BLOG / MURAL DIÁRIO */
     .mural-toolbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 1rem;
-      margin-bottom: 1.75rem;
+      margin-bottom: 2rem;
     }
-
-    .filters {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
+    .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; }
     .filter-btn {
-      padding: 0.45rem 1rem;
-      border-radius: 999px;
-      border: 2px solid var(--dark);
+      padding: 0.5rem 1.05rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
       background: var(--white);
-      color: var(--dark);
-      font-family: 'Nunito', sans-serif;
+      color: var(--slate);
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
-
     .filter-btn.active {
       background: var(--dark);
+      border-color: var(--dark);
       color: var(--white);
     }
-
     .posts-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 1.5rem;
     }
-
     .post-card {
       background: var(--white);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 1.5rem;
-      box-shadow: var(--shadow);
-      border-top: 6px solid var(--pink);
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
-      position: relative;
+      gap: 0.7rem;
     }
-
-    .post-card[data-cat="Dica"] { border-top-color: var(--blue); }
-    .post-card[data-cat="Recado"] { border-top-color: var(--yellow); }
-    .post-card[data-cat="Brincadeira"] { border-top-color: var(--purple); }
-    .post-card[data-cat="Evento"] { border-top-color: var(--pink); }
-
     .post-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.85rem;
-      color: var(--muted);
-      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--slate);
+      font-weight: 600;
     }
-
     .post-tag {
+      background: var(--yellow-soft);
+      color: #9a6b00;
       padding: 0.2rem 0.65rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--dark);
-      background: var(--yellow-light);
-    }
-
-    .post-card h3 {
-      font-size: 1.25rem;
-      color: var(--dark);
-    }
-
-    .post-card p {
-      color: var(--muted);
-      font-size: 0.97rem;
-      flex-grow: 1;
-    }
-
-    .delete-post-btn {
-      align-self: flex-end;
-      background: transparent;
-      border: none;
-      color: #b0bec5;
-      font-size: 0.85rem;
+      border-radius: 6px;
       font-weight: 700;
+    }
+    .post-card h3 { font-size: 1.18rem; }
+    .post-card p { color: var(--slate); font-size: 0.93rem; flex-grow: 1; }
+    .delete-btn {
+      align-self: flex-end;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 0.82rem;
+      font-weight: 600;
       cursor: pointer;
     }
-
-    .delete-post-btn:hover {
-      color: var(--pink);
-    }
+    .delete-btn:hover { color: var(--pink); }
 
     /* MODAL */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(38, 50, 56, 0.55);
+      background: rgba(15, 23, 42, 0.55);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 1rem;
       z-index: 200;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
+    .modal-backdrop.open { display: flex; }
     .modal {
       background: var(--white);
-      border-radius: 24px;
+      border-radius: 20px;
       width: 100%;
       max-width: 480px;
       padding: 2rem;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
-      border: 4px solid var(--pink);
+      box-shadow: var(--shadow-md);
     }
-
-    .modal h3 {
-      font-size: 1.5rem;
-      margin-bottom: 1rem;
-    }
-
-    .form-group {
-      margin-bottom: 1rem;
-    }
-
-    .form-group label {
-      display: block;
-      font-weight: 700;
-      margin-bottom: 0.35rem;
-      font-size: 0.92rem;
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
+    .modal h3 { font-size: 1.4rem; margin-bottom: 1.25rem; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .form-group input, .form-group select, .form-group textarea {
       width: 100%;
       padding: 0.7rem 0.9rem;
-      border-radius: 12px;
-      border: 2px solid #cfd8dc;
-      font-family: 'Nunito', sans-serif;
-      font-size: 0.98rem;
-      outline: none;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 0.95rem;
     }
-
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      border-color: var(--blue);
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 0.75rem;
-      margin-top: 1.25rem;
-    }
-
-    /* CTA BANNER */
-    .cta-box {
-      background: linear-gradient(135deg, var(--blue) 0%, var(--purple) 100%);
-      color: var(--white);
-      border-radius: 28px;
-      padding: 3rem 2rem;
-      text-align: center;
-      box-shadow: var(--shadow);
-    }
-
-    .cta-box h2 {
-      font-size: clamp(1.8rem, 4vw, 2.4rem);
-      margin-bottom: 0.75rem;
-    }
-
-    .cta-box p {
-      max-width: 580px;
-      margin: 0 auto 1.75rem;
-      font-size: 1.08rem;
-      opacity: 0.95;
-    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.25rem; }
 
     /* FOOTER */
     footer {
-      background: var(--dark);
-      color: var(--white);
-      padding: 2.25rem 1.5rem;
-      text-align: center;
+      background: #0F172A;
+      color: #E2E8F0;
+      padding: 4rem 0 2rem;
     }
-
-    footer p {
-      opacity: 0.85;
-      font-size: 0.95rem;
-      margin-top: 0.4rem;
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 2.5rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
-
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 1.25rem;
-      margin-top: 0.9rem;
-      font-weight: 700;
-    }
-
-    .footer-links a {
-      color: var(--yellow);
-    }
+    .footer-title { color: var(--white); font-size: 1.05rem; margin-bottom: 0.9rem; }
+    .footer-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.92rem; color: #94A3B8; }
+    .footer-list a:hover { color: var(--yellow); }
+    .footer-list li { display: flex; align-items: center; gap: 0.5rem; }
+    .footer-list i { width: 16px; height: 16px; color: var(--blue); }
+    .footer-bottom { padding-top: 1.5rem; text-align: center; font-size: 0.85rem; color: #64748B; }
 
     /* WHATSAPP FLOAT */
     .wa-float {
       position: fixed;
-      right: 1.25rem;
-      bottom: 1.25rem;
-      background: #25D366;
-      color: var(--white);
+      right: 1.5rem;
+      bottom: 1.5rem;
       width: 58px;
       height: 58px;
       border-radius: 50%;
+      background: #25D366;
+      color: var(--white);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.7rem;
-      box-shadow: 0 8px 22px rgba(37, 211, 102, 0.45);
+      box-shadow: 0 10px 24px rgba(37, 211, 102, 0.4);
       z-index: 150;
       transition: transform 0.2s ease;
     }
+    .wa-float:hover { transform: scale(1.08); }
 
-    .wa-float:hover {
-      transform: scale(1.08);
+    /* RESPONSIVO */
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .activities-grid, .posts-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .features-grid, .activities-grid, .posts-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- NAVEGAÇÃO -->
+  <!-- CABEÇALHO -->
   <header class="navbar">
-    <div class="nav-container">
-      <a href="#inicio" class="nav-logo">
+    <div class="container nav-inner">
+      <a href="#inicio" class="logo-wrap">
         <span class="b">Brinquedo</span><span class="c">Cria</span>
       </a>
       <nav class="nav-links">
         <a href="#atividades">Atividades</a>
+        <a href="#galeria">Galeria</a>
         <a href="#mural">Dicas do Dia</a>
-        <a href="#contato">Agendar Aula</a>
+        <a href="#contato">Localização</a>
       </nav>
+      <a href="https://wa.me/5521983951687" target="_blank" rel="noopener" class="btn btn-primary">
+        <i data-lucide="calendar-check"></i> Agendar Aula
+      </a>
     </div>
   </header>
 
-  <!-- BANNER PRINCIPAL (ESTILO LOGO) -->
+  <!-- HERO -->
   <section id="inicio" class="hero">
-    <span class="confetti" style="top:12%;left:8%;width:16px;height:16px;background:#EC407A;"></span>
-    <span class="confetti" style="top:22%;right:10%;width:18px;height:18px;background:#FFD54F;border-radius:50%;"></span>
-    <span class="confetti" style="bottom:18%;left:14%;width:14px;height:14px;background:#29B6F6;transform:rotate(45deg);"></span>
-    <span class="confetti" style="bottom:20%;right:16%;width:15px;height:15px;background:#AB47BC;border-radius:50%;"></span>
-
-    <div class="hero-inner">
-      <div class="logo-badge">
-        <!-- Ilustração Caixinha de Brinquedos -->
-        <svg class="toy-box-svg" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <circle cx="28" cy="24" r="9" fill="#EC407A" stroke="#263238" stroke-width="3"/>
-          <rect x="48" y="10" width="22" height="22" rx="4" transform="rotate(-12 48 10)" fill="#FFD54F" stroke="#263238" stroke-width="3"/>
-          <polygon points="88,12 104,34 72,34" fill="#AB47BC" stroke="#263238" stroke-width="3"/>
-          <rect x="20" y="42" width="80" height="44" rx="10" fill="#29B6F6" stroke="#263238" stroke-width="3.5"/>
-          <path d="M14 42L60 32L106 42H14Z" fill="#EC407A" stroke="#263238" stroke-width="3.5"/>
-          <circle cx="60" cy="64" r="10" fill="#FFD54F" stroke="#263238" stroke-width="3"/>
-        </svg>
-        <div class="logo-title">
-          <span class="word-brinquedo">Brinquedo</span><span class="word-cria">Cria</span>
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">
+          <i data-lucide="sparkles"></i> CRIAndo CRIAnças CRIAtivas
+        </div>
+        <h1>1º Espaço de <span class="blue">Desenvolvimento Infantil</span> em <span class="pink">São Gonçalo</span></h1>
+        <p>
+          Um ambiente planejado com carinho para estimular a autonomia, a coordenação motora, a criatividade e o brincar livre em cada fase da infância.
+        </p>
+        <div class="hero-actions">
+          <a href="https://wa.me/5521983951687" target="_blank" rel="noopener" class="btn btn-primary">
+            <i data-lucide="message-circle"></i> Agendar pelo WhatsApp
+          </a>
+          <a href="https://www.instagram.com/brinquedocria_/" target="_blank" rel="noopener" class="btn btn-secondary">
+            <i data-lucide="instagram"></i> @brinquedocria_
+          </a>
+        </div>
+        <div class="hero-meta">
+          <span><i data-lucide="map-pin"></i> Rua Lessa Mendonça, 119 — Rocha, SG</span>
+          <span><i data-lucide="heart"></i> Turmas reduzidas e acolhedoras</span>
         </div>
       </div>
 
-      <div>
-        <span class="hero-tagline">CRIAndo CRIAnças CRIAtivas</span>
-      </div>
-      <p>
-        1º Espaço de Desenvolvimento Infantil em São Gonçalo! Um lugar seguro, acolhedor e cheio de imaginação para aprender brincando.
-      </p>
-      <div class="hero-actions">
-        <a href="https://wa.me/5521983951687" target="_blank" rel="noopener" class="btn btn-pink">
-          💬 Agendar Aula no WhatsApp
-        </a>
-        <a href="https://www.instagram.com/brinquedocria_/" target="_blank" rel="noopener" class="btn btn-outline">
-          📸 Ver Instagram
-        </a>
+      <div class="hero-visual">
+        <!-- Substitua pelo caminho da foto real do espaço -->
+        <img src="assets/banner-brinquedocria.jpg" alt="Crianças brincando na BrinquedoCria" onerror="this.src='https://placehold.co/800x600/FCE4EC/EC407A?text=Foto+Principal+BrinquedoCria'" />
       </div>
     </div>
   </section>
+
+  <!-- DIFERENCIAIS -->
+  <div class="features-strip">
+    <div class="container features-grid">
+      <div class="feature-item">
+        <div class="icon-box pink"><i data-lucide="palette"></i></div>
+        <div>
+          <h4>Oficinas Sensoriais</h4>
+          <p>Tintas, texturas e descobertas que despertam os sentidos.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="icon-box blue"><i data-lucide="music"></i></div>
+        <div>
+          <h4>Musicalização</h4>
+          <p>Ritmo, movimento e expressão desde os primeiros anos.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="icon-box yellow"><i data-lucide="sun"></i></div>
+        <div>
+          <h4>Brincar Livre</h4>
+          <p>Autonomia e socialização em um ambiente seguro.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="icon-box purple"><i data-lucide="users"></i></div>
+        <div>
+          <h4>Eventos em Família</h4>
+          <p>Fazendinha, PicNic, Dia dos Avós e datas especiais.</p>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- ATIVIDADES -->
   <section id="atividades">
     <div class="container">
-      <div class="section-header">
-        <span class="section-badge" style="background: var(--blue-light); color: var(--blue);">O que rola por aqui</span>
-        <h2>Atividades que encantam e desenvolvem</h2>
-        <p>Cada brincadeira é planejada para estimular a criatividade, a coordenação motora e a socialização.</p>
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">O que acontece por aqui</span>
+          <h2>Experiências pensadas para a infância</h2>
+        </div>
+        <p class="section-sub">Vivências lúdicas que criam memórias afetivas e apoiam o desenvolvimento em cada etapa.</p>
       </div>
 
       <div class="activities-grid">
-        <article class="activity-card pink">
-          <span class="activity-icon">🧺</span>
-          <h3>PicNic Criativo</h3>
-          <p>Encontros ao ar livre com comidinhas lúdicas, música e muita integração entre as famílias e as crianças.</p>
+        <article class="activity-card">
+          <div class="card-img-wrap">
+            <img src="assets/bandeja-sensorial.jpg" alt="Bandeja Sensorial" onerror="this.src='https://placehold.co/640x400/E1F5FE/00A8E8?text=Oficinas+Sensoriais'" />
+          </div>
+          <div class="card-body">
+            <span class="card-tag"><i data-lucide="sparkles"></i> Sensorial</span>
+            <h3>Bandejas Sensoriais e Luz Negra</h3>
+            <p>Atividades com texturas, resgate de animais e cores vibrantes para estimular a curiosidade e o foco.</p>
+          </div>
         </article>
-        <article class="activity-card blue">
-          <span class="activity-icon">🎨</span>
-          <h3>Oficinas Sensoriais</h3>
-          <p>Tintas, massinhas, texturas e descobertas que despertam a curiosidade e a criatividade desde cedo.</p>
+
+        <article class="activity-card">
+          <div class="card-img-wrap">
+            <img src="assets/fazendinha.jpg" alt="Fazendinha da BrinquedoCria" onerror="this.src='https://placehold.co/640x400/FFFBEB/B78100?text=Fazendinha'" />
+          </div>
+          <div class="card-body">
+            <span class="card-tag"><i data-lucide="leaf"></i> Evento Temático</span>
+            <h3>Fazendinha & PicNic</h3>
+            <p>Interação com animais, oficina culinária, musicalização e piqueniques de descobertas ao ar livre.</p>
+          </div>
         </article>
-        <article class="activity-card yellow">
-          <span class="activity-icon">🐮</span>
-          <h3>Fazendinha</h3>
-          <p>Eventos temáticos especiais com brincadeiras na roça, histórias encantadas e muita diversão.</p>
-        </article>
-        <article class="activity-card purple">
-          <span class="activity-icon">👵</span>
-          <h3>Arraiá dos Avós</h3>
-          <p>Datas comemorativas feitas para criar memórias afetivas que ficam para sempre na infância.</p>
+
+        <article class="activity-card">
+          <div class="card-img-wrap">
+            <img src="assets/semana-circo.jpg" alt="Semana do Circo" onerror="this.src='https://placehold.co/640x400/F9F0FB/9C27B0?text=Semana+do+Circo'" />
+          </div>
+          <div class="card-body">
+            <span class="card-tag"><i data-lucide="star"></i> Especial</span>
+            <h3>Semana do Circo e Datas Festivas</h3>
+            <p>Programações criativas no Dia das Crianças, Páscoa, Dia dos Pais e Dia dos Avós.</p>
+          </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- BLOG / MURAL DIÁRIO -->
-  <section id="mural" class="mural-section">
+  <!-- GALERIA DE FOTOS -->
+  <section id="galeria" class="gallery-section">
     <div class="container">
-      <div class="section-header">
-        <span class="section-badge" style="background: var(--yellow-light); color: var(--dark);">Blog & Mural Diário</span>
-        <h2>Dicas e Mensagens do Dia</h2>
-        <p>Atualize todos os dias com recados para os pais, ideias de brincadeiras em casa e novidades da BrinquedoCria.</p>
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Nossos momentos</span>
+          <h2>Galeria BrinquedoCria</h2>
+        </div>
+        <a href="https://www.instagram.com/brinquedocria_/" target="_blank" rel="noopener" class="btn btn-secondary">
+          <i data-lucide="instagram"></i> Ver mais no Instagram
+        </a>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item"><img src="assets/foto1.jpg" alt="Momento BrinquedoCria 1" onerror="this.src='https://placehold.co/500x500/FCE4EC/EC407A?text=Foto+1'" /></div>
+        <div class="gallery-item"><img src="assets/foto2.jpg" alt="Momento BrinquedoCria 2" onerror="this.src='https://placehold.co/500x500/E1F5FE/00A8E8?text=Foto+2'" /></div>
+        <div class="gallery-item"><img src="assets/foto3.jpg" alt="Momento BrinquedoCria 3" onerror="this.src='https://placehold.co/500x500/FFFBEB/B78100?text=Foto+3'" /></div>
+        <div class="gallery-item"><img src="assets/foto4.jpg" alt="Momento BrinquedoCria 4" onerror="this.src='https://placehold.co/500x500/F9F0FB/9C27B0?text=Foto+4'" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MURAL / BLOG DIÁRIO -->
+  <section id="mural">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Blog & Recados</span>
+          <h2>Dicas e Mensagens do Dia</h2>
+        </div>
+        <button class="btn btn-dark" id="openModalBtn">
+          <i data-lucide="pen-line"></i> Nova Dica
+        </button>
       </div>
 
       <div class="mural-toolbar">
@@ -666,48 +648,55 @@
           <button class="filter-btn" data-filter="Brincadeira">Brincadeira</button>
           <button class="filter-btn" data-filter="Evento">Evento</button>
         </div>
-        <button class="btn btn-purple" id="openModalBtn">✍️ Nova Dica / Atualizar Mural</button>
       </div>
 
       <div class="posts-grid" id="postsGrid"></div>
     </div>
   </section>
 
-  <!-- CTA / CONTATO -->
-  <section id="contato">
-    <div class="container">
-      <div class="cta-box">
-        <h2>Quer conhecer a BrinquedoCria?</h2>
-        <p>Venha viver essa experiência com o seu pequeno em São Gonçalo. Clique abaixo para agendar uma aula experimental direto pelo WhatsApp!</p>
-        <a href="https://wa.me/5521983951687" target="_blank" rel="noopener" class="btn btn-pink" style="font-size: 1.08rem;">
-          📅 Agendar Aula Experimental
-        </a>
-      </div>
-    </div>
-  </section>
-
   <!-- RODAPÉ -->
-  <footer>
+  <footer id="contato">
     <div class="container">
-      <div class="brand-font" style="font-size: 1.4rem;">
-        <span style="color: var(--pink);">Brinquedo</span><span style="color: var(--blue);">Cria</span>
+      <div class="footer-grid">
+        <div>
+          <div class="logo-wrap" style="margin-bottom: 0.75rem;">
+            <span class="b">Brinquedo</span><span class="c">Cria</span>
+          </div>
+          <p style="color:#94A3B8;font-size:0.93rem;max-width:360px;">
+            1º Espaço de Desenvolvimento Infantil em São Gonçalo. Criando crianças criativas com afeto, propósito e muita imaginação.
+          </p>
+        </div>
+        <div>
+          <h4 class="footer-title">Navegação</h4>
+          <ul class="footer-list">
+            <li><a href="#atividades">Atividades</a></li>
+            <li><a href="#galeria">Galeria de Fotos</a></li>
+            <li><a href="#mural">Dicas do Dia</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Contato & Endereço</h4>
+          <ul class="footer-list">
+            <li><i data-lucide="map-pin"></i> Rua Lessa Mendonça, 119, Rocha — São Gonçalo, RJ</li>
+            <li><i data-lucide="phone"></i> <a href="https://wa.me/5521983951687" target="_blank" rel="noopener">(21) 98395-1687</a></li>
+            <li><i data-lucide="instagram"></i> <a href="https://www.instagram.com/brinquedocria_/" target="_blank" rel="noopener">@brinquedocria_</a></li>
+          </ul>
+        </div>
       </div>
-      <p>CRIAndo CRIAnças CRIAtivas • São Gonçalo, RJ</p>
-      <div class="footer-links">
-        <a href="https://www.instagram.com/brinquedocria_/" target="_blank" rel="noopener">@brinquedocria_</a>
-        <a href="https://wa.me/5521983951687" target="_blank" rel="noopener">WhatsApp</a>
+      <div class="footer-bottom">
+        © 2026 BrinquedoCria. Todos os direitos reservados.
       </div>
     </div>
   </footer>
 
-  <!-- MODAL PARA NOVA POSTAGEM -->
+  <!-- MODAL NOVA DICA -->
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal">
-      <h3>Nova Mensagem no Mural</h3>
+      <h3>Publicar no Mural</h3>
       <form id="postForm">
         <div class="form-group">
           <label for="postTitle">Título</label>
-          <input type="text" id="postTitle" required placeholder="Ex: Brincadeira com tampinhas coloridas" />
+          <input type="text" id="postTitle" required placeholder="Ex: Oficina de pintura natural" />
         </div>
         <div class="form-group">
           <label for="postCategory">Categoria</label>
@@ -719,46 +708,47 @@
           </select>
         </div>
         <div class="form-group">
-          <label for="postContent">Mensagem ou Dica</label>
-          <textarea id="postContent" rows="4" required placeholder="Escreva aqui a dica do dia ou recado para os pais..."></textarea>
+          <label for="postContent">Mensagem</label>
+          <textarea id="postContent" rows="4" required placeholder="Escreva a dica ou recado do dia..."></textarea>
         </div>
         <div class="modal-actions">
-          <button type="button" class="btn btn-outline" id="closeModalBtn">Cancelar</button>
-          <button type="submit" class="btn btn-pink">Publicar</button>
+          <button type="button" class="btn btn-secondary" id="closeModalBtn">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Publicar</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- BOTÃO FLUTUANTE WHATSAPP -->
-  <a href="https://wa.me/5521983951687" target="_blank" rel="noopener" class="wa-float" aria-label="Falar no WhatsApp">
-    💬
+  <!-- WHATSAPP FLUTUANTE -->
+  <a href="https://wa.me/5521983951687" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp">
+    <i data-lucide="message-circle" style="width:28px;height:28px;"></i>
   </a>
 
   <script>
-    const STORAGE_KEY = 'brinquedocria_posts_v1';
+    lucide.createIcons();
 
+    const STORAGE_KEY = 'brinquedocria_posts_v2';
     const defaultPosts = [
       {
         id: 1,
-        title: 'Tempo de qualidade sem telas',
+        title: 'Estímulos nos primeiros anos',
         category: 'Dica',
         date: '18/12/2026',
-        content: 'Separe 20 minutos do dia para brincar no chão junto com a criança. O brincar livre fortalece o vínculo e estimula a autonomia.'
+        content: 'Os primeiros anos de vida são fundamentais para o desenvolvimento motor e cognitivo. Reserve um tempinho diário para o brincar no chão.'
       },
       {
         id: 2,
-        title: 'Caça ao tesouro das cores',
+        title: 'Resgate dos animais na bandeja',
         category: 'Brincadeira',
         date: '17/12/2026',
-        content: 'Peça para os pequenos encontrarem 3 objetos azuis e 3 amarelos pela casa. É ótimo para atenção, vocabulário e movimento!'
+        content: 'Uma bandeja com arroz colorido ou gelatina firme e brinquedos escondidos garante foco, coordenação fina e muita diversão.'
       },
       {
         id: 3,
-        title: 'Inscrições abertas para novas turmas',
+        title: 'Agende sua aula experimental',
         category: 'Recado',
         date: '16/12/2026',
-        content: 'Agende sua aula experimental pelo nosso WhatsApp e venha conhecer o 1º Espaço de Desenvolvimento Infantil de São Gonçalo.'
+        content: 'Venha conhecer o espaço na Rua Lessa Mendonça, 119, no Rocha. Atendimento direto pelo nosso WhatsApp.'
       }
     ];
 
@@ -778,22 +768,21 @@
         ? posts
         : posts.filter(p => p.category === currentFilter);
 
-      if (filtered.length === 0) {
-        postsGrid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#546E7A;">Nenhuma postagem nessa categoria ainda. Que tal adicionar uma nova dica?</p>';
-        return;
-      }
-
       postsGrid.innerHTML = filtered.map(post => `
-        <article class="post-card" data-cat="${post.category}">
+        <article class="post-card">
           <div class="post-meta">
             <span class="post-tag">${post.category}</span>
             <span>${post.date}</span>
           </div>
           <h3>${post.title}</h3>
           <p>${post.content}</p>
-          <button class="delete-post-btn" onclick="deletePost(${post.id})">🗑️ Remover</button>
+          <button class="delete-btn" onclick="deletePost(${post.id})">
+            <i data-lucide="trash-2" style="width:14px;height:14px;"></i> Remover
+          </button>
         </article>
       `).join('');
+
+      lucide.createIcons();
     }
 
     function deletePost(id) {
@@ -810,33 +799,21 @@
       renderPosts();
     });
 
-    document.getElementById('openModalBtn').addEventListener('click', () => {
-      modalBackdrop.classList.add('open');
-    });
-
-    document.getElementById('closeModalBtn').addEventListener('click', () => {
-      modalBackdrop.classList.remove('open');
-    });
-
+    document.getElementById('openModalBtn').addEventListener('click', () => modalBackdrop.classList.add('open'));
+    document.getElementById('closeModalBtn').addEventListener('click', () => modalBackdrop.classList.remove('open'));
     modalBackdrop.addEventListener('click', (e) => {
       if (e.target === modalBackdrop) modalBackdrop.classList.remove('open');
     });
 
     postForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const title = document.getElementById('postTitle').value.trim();
-      const category = document.getElementById('postCategory').value;
-      const content = document.getElementById('postContent').value.trim();
-      const today = new Date().toLocaleDateString('pt-BR');
-
       posts.unshift({
         id: Date.now(),
-        title,
-        category,
-        date: today,
-        content
+        title: document.getElementById('postTitle').value.trim(),
+        category: document.getElementById('postCategory').value,
+        date: new Date().toLocaleDateString('pt-BR'),
+        content: document.getElementById('postContent').value.trim()
       });
-
       savePosts();
       renderPosts();
       postForm.reset();
